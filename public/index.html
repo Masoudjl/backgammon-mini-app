@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>تخته نرد</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="board-container">
+      <svg id="board" viewBox="0 0 1080 1128" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="controls">
+      <div class="player-info">
+        <span id="player" class="player-name">در انتظار...</span>
+      </div>
+      <div class="dice-area">
+        <div id="die0" class="die-container"><div class="die3d"></div></div>
+        <div id="die1" class="die-container"><div class="die3d"></div></div>
+      </div>
+      <div class="buttons">
+        <button id="roll" class="btn btn-roll">پرتاب تاس</button>
+        <div id="rollWrap" class="bar-wrap"><div id="rollBarFill" class="bar-fill"></div></div>
+        <button id="undo" class="btn btn-undo">برگشت</button>
+        <div id="undoWrap" class="bar-wrap"><div id="undoBarFill" class="bar-fill"></div></div>
+        <button id="restart" class="btn btn-restart">شروع مجدد</button>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+    <div id="winner" class="winner-overlay hidden">
+      <div class="winner-card">
+        <div id="winnerText" class="winner-text"></div>
+        <button id="again" class="btn btn-again">دوباره</button>
+      </div>
+    </div>
+    <!-- Lobby overlay for online multiplayer -->
+    <div id="lobby" class="lobby-overlay">
+      <div class="lobby-card">
+        <h2>تخته نرد</h2>
+        <button id="btnLocal" class="btn btn-lobby">بازی محلی (دو نفره)</button>
+        <button id="btnCreate" class="btn btn-lobby">ایجاد بازی آنلاین</button>
+        <div id="lobbyCreate" style="display:none">
+          <p>کد اتاق: <strong id="roomCode"></strong></p>
+          <p id="inviteLink" class="invite-link"></p>
+          <button id="btnShare" class="btn btn-share">اشتراک‌گذاری لینک دعوت</button>
+        </div>
+        <button id="btnJoin" class="btn btn-lobby">پیوستن به بازی</button>
+        <div id="lobbyJoin" style="display:none">
+          <input id="joinCode" type="text" placeholder="کد اتاق را وارد کنید" />
+          <button id="btnJoinGo" class="btn btn-join-go">پیوستن</button>
+        </div>
+        <p id="lobbyStatus" class="lobby-status"></p>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
